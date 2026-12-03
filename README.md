@@ -53,6 +53,8 @@ Repository structure is organized as follows. Relevant files are currently being
 
 ├── reference_solutions/
 
+├── supplementary materials for second round/
+
 ├── evaluation/
 
 ├── environment.yml
