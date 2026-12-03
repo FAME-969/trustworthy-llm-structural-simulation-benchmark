@@ -1,0 +1,29 @@
+---------------------------------------------------------------------------
+TypeError                                 Traceback (most recent call last)
+Cell In[2], line 471
+    469 # Run the simulation
+    470 if __name__ == "__main__":
+--> 471     solver, ux, uy, uz, vm_stress = main()
+
+Cell In[2], line 450, in main()
+    447 print(f"  Shear modulus μ = {solver.mu:.2e} Pa")
+    449 # Solve the problem
+--> 450 ux, uy, uz = solver.solve()
+    452 # Print displacement statistics
+    453 print("\nDisplacement Statistics:")
+
+Cell In[2], line 216, in ElasticityFDM3D.solve(self)
+    214 """Solve the elasticity problem"""
+    215 print("Building system...")
+--> 216 A, b = self.build_system()
+    218 # Check if the matrix is well-conditioned
+    219 print(f"Matrix shape: {A.shape}")
+
+Cell In[2], line 131, in ElasticityFDM3D.build_system(self)
+    128 A[idx_x, self.get_index(i-1, j-1, k, 1)] += (self.lam + self.mu)/(4*self.dx*self.dy)
+    130 A[idx_x, self.get_index(i, j, k+1, 2)] += (self.lam + self.mu)/(4*self.dx*self.dz)
+--> 131 A[idx_x, self.get_index(i, j, k-1, k, 2)] -= (self.lam + self.mu)/(4*self.dx*self.dz)
+    132 A[idx_x, self.get_index(i-1, j, k+1, 2)] -= (self.lam + self.mu)/(4*self.dx*self.dz)
+    133 A[idx_x, self.get_index(i-1, j, k-1, 2)] += (self.lam + self.mu)/(4*self.dx*self.dz)
+
+TypeError: ElasticityFDM3D.get_index() takes 5 positional arguments but 6 were given
